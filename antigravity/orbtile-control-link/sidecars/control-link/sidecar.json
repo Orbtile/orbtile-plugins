@@ -1,0 +1,23 @@
+{
+  "command": "node",
+  "args": [
+    "main.mjs"
+  ],
+  "restart_policy": "always",
+  "display_name": "Orbtile Control Link",
+  "description": "Authenticated 127.0.0.1 loopback bridge for Orbtile conversation focus.",
+  "has_web_ui": true,
+  "agent_permissions": {
+    "allows_user_interactions": false
+  },
+  "ui_config": {
+    "display_name": "Orbtile Control Link",
+    "views": [
+      {
+        "title": "Orbtile Control Link",
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_UNSPECIFIED"
+      }
+    ]
+  }
+}

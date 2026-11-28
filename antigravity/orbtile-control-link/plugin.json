@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "orbtile-control-link",
+  "displayName": "Orbtile Control Link",
+  "version": "0.1.0",
+  "description": "Local loopback bridge that lets the Orbtile desktop app focus a selected Antigravity conversation directly on Mac and Windows.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Orbtile Team",
+    "url": "https://orbtile.com"
+  },
+  "homepage": "https://orbtile.com",
+  "repository": "https://github.com/Orbtile/orbtile-plugins",
+  "license": "MIT",
+  "keywords": [
+    "orbtile",
+    "control-link",
+    "keypad",
+    "focus",
+    "conversations",
+    "navigation"
+  ],
+  "suggestedPrompts": [
+    "Explain how Orbtile Control Link focuses Antigravity conversations",
+    "Check the local security model of Orbtile Control Link",
+    "Where does Orbtile Control Link store its loopback endpoint file?"
+  ]
+}
