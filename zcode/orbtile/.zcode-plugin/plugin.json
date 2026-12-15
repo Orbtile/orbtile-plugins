@@ -1,0 +1,44 @@
+{
+  "name": "orbtile",
+  "version": "1.0.0",
+  "description": "Embeds the live interactive Orbtile pad in a ZCode side panel to monitor coding sessions and answer approvals locally.",
+  "description_i18n": {
+    "en": "Embeds the live interactive Orbtile pad in a ZCode side panel to monitor coding sessions and answer approvals locally.",
+    "zh-CN": "在 ZCode 侧边栏中嵌入实时交互式 Orbtile 面板，本地查看编码会话状态并处理审批。"
+  },
+  "author": {
+    "name": "Orbtile Team",
+    "url": "https://orbtile.com"
+  },
+  "homepage": "https://orbtile.com",
+  "repository": "https://github.com/Orbtile/orbtile-plugins",
+  "license": "MIT",
+  "keywords": [
+    "orbtile",
+    "keypad",
+    "approvals",
+    "sessions",
+    "ui-plugin"
+  ],
+  "mcpServers": {
+    "orbtile": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${ZCODE_PLUGIN_ROOT}/dist/server.mjs"]
+    }
+  },
+  "ui": {
+    "surfaces": [
+      {
+        "id": "orbtile",
+        "title": {
+          "en": "Orbtile",
+          "zh-CN": "Orbtile"
+        },
+        "server": "orbtile",
+        "resourceUri": "ui://orbtile/pane.html",
+        "availability": "session"
+      }
+    ]
+  }
+}

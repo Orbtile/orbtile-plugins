@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Orbtile Settings</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px 14px;
+      background: #2d2d2d;
+      color: #d8d8d8;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    label {
+      width: 96px;
+      flex-shrink: 0;
+      color: #a6a6a6;
+      text-align: right;
+    }
+    select, input {
+      flex: 1;
+      height: 26px;
+      padding: 0 8px;
+      background: #3d3d3d;
+      color: #f0f0f0;
+      border: 1px solid #555;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .status {
+      flex: 1;
+      padding: 5px 8px;
+      border-radius: 4px;
+      background: #232323;
+      border: 1px solid #444;
+      color: #c9b48a;
+    }
+    .buttons {
+      display: flex;
+      gap: 6px;
+      margin-left: 106px;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 5px 10px;
+      background: #3d3d3d;
+      color: #f0f0f0;
+      border: 1px solid #5a5a5a;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+    button:hover { background: #4a4a4a; }
+    .hint {
+      margin-left: 106px;
+      margin-top: 6px;
+      color: #999;
+      font-size: 11px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <label>Desktop</label>
+    <div id="statusBox" class="status">Connecting to Orbtile (Stream Deck mode)...</div>
+  </div>
+
+  <div id="slotRow" class="row">
+    <label for="assignmentMode">Slot</label>
+    <select id="assignmentMode">
+      <option value="auto">Auto (assign by grid order)</option>
+      <option value="pinned">Pinned slot index</option>
+    </select>
+  </div>
+
+  <div id="pinnedRow" class="row hidden">
+    <label for="pinnedSlot">Slot #</label>
+    <input id="pinnedSlot" type="number" min="1" max="36" value="1" />
+  </div>
+
+  <div class="buttons">
+    <button id="launchBtn" type="button">Launch Orbtile</button>
+    <button id="settingsBtn" type="button">Settings</button>
+    <button id="downloadBtn" type="button">Download</button>
+  </div>
+
+  <div id="hintBox" class="hint"></div>
+
+  <script>
+    // Single source of truth for Property Inspector user-facing copy (Marketing-final copy).
+    const PI_COPY = {
+      hint: "Stream Deck mode puts Orbtile keys among your other Stream Deck actions, at up to 8 fps. For 30 fps over USB without the Stream Deck app, set Stream Deck mode to Native in Orbtile's Settings > Keypad. Needs Orbtile 1.3.0 or later on the Mac, or 1.4.3 or later on Windows (10-day free trial).",
+      statusLabels: {
+        ready: "Connected (Stream Deck mode, up to 8 fps)",
+        starting: "Orbtile is starting...",
+        not_running: "Orbtile is not running (launch it and set Stream Deck mode to Stream Deck)",
+        not_installed: "Orbtile app not installed",
+        update_required: "Update Orbtile (Mac 1.3.0+ / Windows 1.4.3+)",
+        accountRequired: "Sign in to Orbtile",
+        licenseRequired: "Orbtile licence or Away subscription required",
+        betaExpired: "Orbtile preview build expired (update Orbtile)",
+        renderStopped: "Orbtile paused (open Settings to resume)",
+      },
+    };
+    document.getElementById("hintBox").textContent = PI_COPY.hint;
+
+    let websocket = null;
+    let propertyInspectorUUID = "";
+    let currentSettings = {};
+
+    function send(payload) {
+      if (!websocket || websocket.readyState !== WebSocket.OPEN) return;
+      websocket.send(JSON.stringify(payload));
+    }
+
+    function sendToPlugin(command) {
+      send({
+        event: "sendToPlugin",
+        context: propertyInspectorUUID,
+        payload: { command },
+      });
+    }
+
+    function saveSettings() {
+      const mode = document.getElementById("assignmentMode").value;
+      const pinned = Number(document.getElementById("pinnedSlot").value) || 1;
+      currentSettings = {
+        ...currentSettings,
+        assignmentMode: mode,
+        pinnedSlot: Math.max(1, Math.min(36, Math.trunc(pinned))),
+      };
+      send({
+        event: "setSettings",
+        context: propertyInspectorUUID,
+        payload: currentSettings,
+      });
+    }
+
+    function syncForm(actionUuid, settings) {
+      currentSettings = settings || {};
+      const isSession = actionUuid === "com.orbtile.streamdeck.session";
+      document.getElementById("slotRow").classList.toggle("hidden", !isSession);
+      const mode = currentSettings.assignmentMode === "pinned" ? "pinned" : "auto";
+      document.getElementById("assignmentMode").value = mode;
+      document.getElementById("pinnedSlot").value = String(currentSettings.pinnedSlot || 1);
+      document.getElementById("pinnedRow").classList.toggle("hidden", !isSession || mode !== "pinned");
+    }
+
+    function connectElgatoStreamDeckSocket(inPort, inPropertyInspectorUUID, inRegisterEvent, inInfo, inActionInfo) {
+      propertyInspectorUUID = inPropertyInspectorUUID;
+      const actionInfo = JSON.parse(inActionInfo || "{}");
+      syncForm(actionInfo.action, (actionInfo.payload && actionInfo.payload.settings) || {});
+
+      websocket = new WebSocket("ws://127.0.0.1:" + inPort);
+      websocket.onopen = () => {
+        send({ event: inRegisterEvent, uuid: inPropertyInspectorUUID });
+        sendToPlugin("getStatus");
+      };
+      websocket.onmessage = (evt) => {
+        const msg = JSON.parse(evt.data || "{}");
+        if (msg.event === "didReceiveSettings") {
+          syncForm(actionInfo.action, (msg.payload && msg.payload.settings) || {});
+        } else if (msg.event === "sendToPropertyInspector" && msg.payload) {
+          if (msg.payload.event === "statusUpdate") {
+            document.getElementById("statusBox").textContent =
+              PI_COPY.statusLabels[msg.payload.status] || String(msg.payload.status);
+          }
+        }
+      };
+    }
+
+    document.getElementById("assignmentMode").addEventListener("change", () => {
+      const mode = document.getElementById("assignmentMode").value;
+      document.getElementById("pinnedRow").classList.toggle("hidden", mode !== "pinned");
+      saveSettings();
+    });
+    document.getElementById("pinnedSlot").addEventListener("change", saveSettings);
+    document.getElementById("launchBtn").addEventListener("click", () => sendToPlugin("launch"));
+    document.getElementById("settingsBtn").addEventListener("click", () => sendToPlugin("settings"));
+    document.getElementById("downloadBtn").addEventListener("click", () => sendToPlugin("download"));
+  </script>
+</body>
+</html>

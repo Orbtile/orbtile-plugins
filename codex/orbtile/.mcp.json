@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "orbtile": {
+      "command": "node",
+      "args": ["${CODEX_PLUGIN_ROOT}/dist/server.mjs"]
+    }
+  }
+}

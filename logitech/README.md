@@ -1,6 +1,6 @@
 # Switch to Orbtile (Logi plugin)
 
-A plugin for the Logi Plugin Service that adds one action for the MX Creative Keypad: **Switch to Orbtile**. Press it and the [Orbtile](https://orbtile.com) app takes over the keypad. If Orbtile is not installed, the key opens https://orbtile.com/download instead. Orbtile runs on macOS and Windows.
+A plugin for the Logi Plugin Service that adds one action for the Logitech MX Creative Keypad: **Switch to Orbtile**. Press it and the [Orbtile](https://orbtile.com) app takes over the keypad. If Orbtile is not installed, the key opens https://orbtile.com/download instead. Orbtile runs on macOS and Windows.
 
 ## What it does
 

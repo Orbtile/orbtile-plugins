@@ -1,0 +1,25 @@
+{
+  "name": "@orbtile/streamdeck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Orbtile companion plugin for Elgato Stream Deck SDK v2.",
+  "scripts": {
+    "assets": "node scripts/generate-assets.mjs",
+    "profiles": "node scripts/generate-profiles.mjs",
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "validate": "streamdeck validate --no-update-check com.orbtile.streamdeck.sdPlugin",
+    "pack": "mkdir -p dist && streamdeck pack com.orbtile.streamdeck.sdPlugin --output dist --force",
+    "test": "node tests/test_streamdeck_plugin.mjs"
+  },
+  "dependencies": {
+    "@elgato/streamdeck": "^3.0.6"
+  },
+  "devDependencies": {
+    "@elgato/cli": "^1.10.5",
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.8.2"
+  }
+}

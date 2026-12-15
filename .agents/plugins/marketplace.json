@@ -5,6 +5,13 @@
   },
   "plugins": [
     {
+      "name": "orbtile",
+      "source": {
+        "source": "local",
+        "path": "./codex/orbtile"
+      }
+    },
+    {
       "name": "orbtile-start",
       "source": {
         "source": "local",

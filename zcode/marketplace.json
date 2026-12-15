@@ -1,7 +1,22 @@
 {
   "name": "orbtile-public",
-  "description": "Starter plugins that help you set up the Orbtile app for your coding agents.",
+  "description": "Plugins for Orbtile: embed the live interactive Orbtile pad in your editor, or verify local agent setup.",
   "plugins": [
+    {
+      "name": "orbtile",
+      "source": "./orbtile",
+      "description": "Embeds the live interactive Orbtile pad in a ZCode side panel to monitor coding sessions and answer approvals locally.",
+      "description_i18n": {
+        "en": "Embeds the live interactive Orbtile pad in a ZCode side panel to monitor coding sessions and answer approvals locally.",
+        "zh-CN": "在 ZCode 侧边栏中嵌入实时交互式 Orbtile 面板，本地查看编码会话状态并处理审批。"
+      },
+      "version": "1.0.0",
+      "author": {
+        "name": "Orbtile Team",
+        "url": "https://orbtile.com"
+      },
+      "category": "developer-tools"
+    },
     {
       "name": "orbtile-start",
       "source": "./orbtile-start",

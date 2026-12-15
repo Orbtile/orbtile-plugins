@@ -1,0 +1,128 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.orbtile.streamdeck",
+  "Name": "Orbtile",
+  "Version": "1.0.0.0",
+  "Author": "Orbtile",
+  "Description": "Monitor and control your AI coding sessions directly on Stream Deck.",
+  "URL": "https://orbtile.com",
+  "SupportURL": "https://orbtile.com/guide",
+  "Icon": "imgs/plugin/marketplace",
+  "Category": "Orbtile",
+  "CategoryIcon": "imgs/plugin/category-icon",
+  "CodePath": "bin/plugin.js",
+  "PropertyInspectorPath": "ui/pi.html",
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Nodejs": {
+    "Version": "24"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "14"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "com.orbtile.streamdeck.session",
+      "Name": "Session Slot",
+      "Tooltip": "Show a live Orbtile AI session tile (tap to focus, hold to open Focus view).",
+      "Icon": "imgs/actions/session-icon",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/session-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "com.orbtile.streamdeck.hub",
+      "Name": "Orbtile Hub & Pager",
+      "Tooltip": "Show Orbtile aggregate status and page controls.",
+      "Icon": "imgs/actions/hub-icon",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/hub-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "com.orbtile.streamdeck.open-pad",
+      "Name": "Switch to Orbtile Pad",
+      "Tooltip": "Switch this Stream Deck to the full Orbtile keypad profile.",
+      "Icon": "imgs/actions/pad-icon",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/pad-key",
+          "ShowTitle": false
+        }
+      ]
+    }
+  ],
+  "Profiles": [
+    {
+      "Name": "profiles/Orbtile-MK2-15",
+      "DeviceType": 0,
+      "Readonly": false,
+      "AutoInstall": false,
+      "DontAutoSwitchWhenInstalled": true
+    },
+    {
+      "Name": "profiles/Orbtile-Mini-6",
+      "DeviceType": 1,
+      "Readonly": false,
+      "AutoInstall": false,
+      "DontAutoSwitchWhenInstalled": true
+    },
+    {
+      "Name": "profiles/Orbtile-XL-32",
+      "DeviceType": 2,
+      "Readonly": false,
+      "AutoInstall": false,
+      "DontAutoSwitchWhenInstalled": true
+    },
+    {
+      "Name": "profiles/Orbtile-Plus-8",
+      "DeviceType": 7,
+      "Readonly": false,
+      "AutoInstall": false,
+      "DontAutoSwitchWhenInstalled": true
+    },
+    {
+      "Name": "profiles/Orbtile-Neo-8",
+      "DeviceType": 9,
+      "Readonly": false,
+      "AutoInstall": false,
+      "DontAutoSwitchWhenInstalled": true
+    },
+    {
+      "Name": "profiles/Orbtile-PlusXL-36",
+      "DeviceType": 13,
+      "Readonly": false,
+      "AutoInstall": false,
+      "DontAutoSwitchWhenInstalled": true
+    }
+  ]
+}

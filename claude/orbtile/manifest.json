@@ -1,0 +1,38 @@
+{
+  "manifest_version": "0.3",
+  "name": "orbtile",
+  "display_name": "Orbtile",
+  "version": "1.0.0",
+  "description": "Embeds the live interactive Orbtile pad in Claude Desktop over a local connection to the Orbtile desktop app.",
+  "author": {
+    "name": "Orbtile Team",
+    "url": "https://orbtile.com"
+  },
+  "homepage": "https://orbtile.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Orbtile/orbtile-plugins"
+  },
+  "icon": "assets/icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/server.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/server.mjs"]
+    }
+  },
+  "tools": [
+    {
+      "name": "open_orbtile",
+      "description": "Open the live interactive Orbtile pad in the Claude Desktop side panel."
+    }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32"],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  },
+  "license": "MIT"
+}

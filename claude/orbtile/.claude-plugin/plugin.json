@@ -1,0 +1,25 @@
+{
+  "name": "orbtile",
+  "version": "1.0.0",
+  "description": "Connects Claude Code to the Orbtile desktop app via dynamic hooks (macOS, Windows, and WSL2, standing down automatically when desktop-managed hooks are active) and embeds the live interactive Orbtile pad in Claude Desktop.",
+  "icon": "./assets/icon.png",
+  "network": {
+    "hosts": []
+  },
+  "author": {
+    "name": "Orbtile Team",
+    "url": "https://orbtile.com"
+  },
+  "homepage": "https://orbtile.com",
+  "repository": "https://github.com/Orbtile/orbtile-plugins",
+  "license": "MIT",
+  "keywords": [
+    "orbtile",
+    "keypad",
+    "status",
+    "hooks",
+    "approvals",
+    "sessions",
+    "mcp-app"
+  ]
+}

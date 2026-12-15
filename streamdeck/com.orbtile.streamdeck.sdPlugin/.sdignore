@@ -1,0 +1,4 @@
+*.log
+*.js.map
+*.ts
+.DS_Store

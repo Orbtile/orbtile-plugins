@@ -1,0 +1,23 @@
+{
+  "name": "@orbtile/pane",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared MCP App server and UI for the embedded Orbtile side pane.",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/test_pane.mjs",
+    "mock-desktop": "node --experimental-strip-types src/mock-desktop.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.8.2"
+  }
+}

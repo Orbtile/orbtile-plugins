@@ -250,10 +250,36 @@ assert not os.path.exists(os.path.join(root, "hooks"))
 PY
 then ok; else bad "zcode/orbtile-start manifest or files"; fi
 [ -x "$here/zcode/orbtile-start/skills/orbtile-status/scripts/orbtile.sh" ] && ok || bad "zcode copy of orbtile.sh is not executable"
-# Versions match across the plugins.
-v=$(grep -h '"version"' "$here/.claude-plugin/marketplace.json" "$here/claude/orbtile-start/.claude-plugin/plugin.json" "$here/codex/orbtile-start/.codex-plugin/plugin.json" \
-    "$here/antigravity/orbtile-start/plugin.json" "$here/zcode/orbtile-start/.zcode-plugin/plugin.json" "$here/zcode/marketplace.json" | tr -d ' ,' | sort -u | wc -l)
-[ "$v" -eq 1 ] && ok || bad "plugin versions differ"
+# Versions match across each plugin family.
+if python3 -I - "$here" <<'PY'
+import json, os, sys
+here = sys.argv[1]
+load = lambda p: json.load(open(os.path.join(here, p), encoding="utf-8"))
+claude_mp = {e["name"]: e["version"] for e in load(".claude-plugin/marketplace.json")["plugins"]}
+zcode_mp = {e["name"]: e["version"] for e in load("zcode/marketplace.json")["plugins"]}
+codex_mp = {e["name"]: e["source"]["path"] for e in load(".agents/plugins/marketplace.json")["plugins"]}
+assert codex_mp == {"orbtile": "./codex/orbtile", "orbtile-start": "./codex/orbtile-start"}, codex_mp
+start_versions = {
+    load("claude/orbtile-start/.claude-plugin/plugin.json")["version"],
+    load("codex/orbtile-start/.codex-plugin/plugin.json")["version"],
+    load("antigravity/orbtile-start/plugin.json")["version"],
+    load("zcode/orbtile-start/.zcode-plugin/plugin.json")["version"],
+    claude_mp["orbtile-start"],
+    zcode_mp["orbtile-start"],
+}
+pane_versions = {
+    load("pane/package.json")["version"],
+    load("claude/orbtile/.claude-plugin/plugin.json")["version"],
+    load("codex/orbtile/.codex-plugin/plugin.json")["version"],
+    load("antigravity/orbtile/plugin.json")["version"],
+    load("zcode/orbtile/.zcode-plugin/plugin.json")["version"],
+    claude_mp["orbtile"],
+    zcode_mp["orbtile"],
+}
+assert len(start_versions) == 1, ("orbtile-start", start_versions)
+assert len(pane_versions) == 1, ("orbtile", pane_versions)
+PY
+then ok; else bad "plugin versions differ"; fi
 
 # --- Codex hook wrapper (shared/orbtile-hook.cmd): one file that sh and cmd both run. Codex starts it as
 # "<path> <PLUGIN_DATA>" (PowerShell on Windows does not get PLUGIN_DATA in its environment).
