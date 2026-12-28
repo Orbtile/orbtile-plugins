@@ -15,6 +15,10 @@ Each harness gets one `orbtile` plugin that combines dynamic lifecycle hooks (wh
 
 **Agents without plugin-installable lifecycle hooks:** **ZCode**, **Antigravity**, and **Kimi Code** do not allow agent plugins to register Orbtile lifecycle hooks (ZCode plugins support skills and MCP only; Antigravity plugins support skills, MCP, and sidecars only; Kimi Code has no plugin marketplace). Orbtile reads sessions from all three automatically (zero-install), and you can enable optional hooks from Orbtile app Setup or `orbtile --connect <agent>`. See [docs/PLUGIN-SUPPORT.md](docs/PLUGIN-SUPPORT.md) for the full matrix.
 
+## Side pane as an MCP Bundle
+
+[`mcpb`](mcpb) holds the live Orbtile pad as a local MCP server for apps that install MCP Bundles. It is listed in the official MCP registry as `com.orbtile/orbtile`.
+
 ## Starter and companion plugins
 
 Each `orbtile-start` starter checks whether the Orbtile app is set up for its agent and tells you the one next step, if any. Starters send nothing anywhere.
@@ -25,7 +29,7 @@ Each `orbtile-start` starter checks whether the Orbtile app is set up for its ag
 | Codex | [`orbtile-start`](codex/orbtile-start) | `codex plugin marketplace add https://github.com/Orbtile/orbtile-plugins` then `codex plugin add orbtile-start@orbtile-public` |
 | Antigravity | [`orbtile-start`](antigravity/orbtile-start) (skill only) | Copy the `antigravity/orbtile-start` folder into Antigravity's plugin folder, `~/.gemini/config/plugins/orbtile-start`. Google's docs also give `agy plugin install https://github.com/Orbtile/orbtile-plugins/antigravity/orbtile-start` (from Google's docs; not yet tested by us). |
 | Antigravity | [`orbtile-control-link`](antigravity/orbtile-control-link) (Mac and Windows) | Install from the Antigravity Marketplace or from Orbtile Settings > Agents > Antigravity (`Install Orbtile Control Link in Antigravity`), or copy `antigravity/orbtile-control-link` into `~/.gemini/config/plugins/orbtile-control-link`. |
-| ZCode | [`orbtile-start`](zcode/orbtile-start) (skill only) | Pending in [zai-org/zcode-plugins#198](https://github.com/zai-org/zcode-plugins/pull/198). Until then, from a clone of this repository: `zcode plugins marketplace add <path to the clone>/zcode`, then `zcode plugins install orbtile-start@orbtile-public` and `zcode plugins enable orbtile-start@orbtile-public` |
+| ZCode | [`orbtile-start`](zcode/orbtile-start) (skill only) | From a clone of this repository: `zcode plugins marketplace add <path to the clone>/zcode`, then `zcode plugins install orbtile-start@orbtile-public` and `zcode plugins enable orbtile-start@orbtile-public` |
 
 ## Logi plugin for Logitech MX Creative Keypad
 

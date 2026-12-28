@@ -1,0 +1,22 @@
+# A tag side-pane-vX.Y.Z publishes mcpb/orbtile-X.Y.Z.mcpb as a release. The official MCP registry points at that file.
+name: Side pane release
+on:
+  push:
+    tags: ['side-pane-v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the package and publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#side-pane-v}"
+          file="orbtile-$version.mcpb"
+          (cd mcpb && sha256sum --check --strict "$file.sha256")
+          unzip -tq "mcpb/$file"
+          test "$(unzip -p "mcpb/$file" manifest.json | jq -r .version)" = "$version"
+          gh release create "$GITHUB_REF_NAME" "mcpb/$file" "mcpb/$file.sha256" --verify-tag --title "Orbtile side pane $version" --notes-file mcpb/README.md
